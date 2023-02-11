@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>这是第一个网页</title>
+    </head>
+    <body>
+        <h1 style="background-color: white;align-content: center;">This is big heading!</h1>
+        <p1 style="background-color: blue;color:white">This is heading1</p1>
+        <br/>
+        <hr/>
+        <p2>This is heading2</p2>
+        <br/>
+        <hr/>
+        <p3>This is heading3</p3>
+        <br/>
+        <hr/>
+        <p>This is<br /> a para <br /></p>
+
+        <!--html标签的嵌套-->
+        <!--内联样式-->
+        <p>Hellow World!<br/><a id="link1" class = "class1" style="color:red;font-family: Verdana;font-size: 20px; align-items: center;" tabindex="1" href=  "http://www.ctrip.com" title="携程旅行网" >携程旅行网</a></p>
+        
+        <br/>
+        <a href = "http://www.ctrip.com" tabindex="2" target="_top">携程旅行网</a>
+        <br />
+        <img src="src/car.png" width="104" height="142" title="pic" alt="car"/>
+        <div><p>段落11111111111</p></div>
+
+        <!--内部样式-->
+        <style type="text/css">
+            body{background-color:white}
+            p{margin-left:20px;padding: 50px;}
+            
+        </style>
+        <br/>
+        <a href="#p1">段落</a>
+        <p>This is heading3</p>
+        <p>This is heading3</p>
+        <p>This is heading3</p>
+        <p id="p1">This is heading3</p>
+        <!--无序列表-->
+        <ul id="l1" style="margin-left: 20px;">
+            <li>a</li>
+            <li>a</li>
+            <li>a</li>
+            <li>a</li>
+        </ul>
+        <!--有序列表-->
+        <ol>
+            <li>a</li>
+            <li>a</li>
+            <li>a</li>
+            <li>a</li>
+        </ol>
+        <!--自定义列表-->
+        <dl>
+            <dt>coffee</dt>
+            <dd>good</dd>
+            <dd>good</dd>
+            <dd>good</dd>
+            <dt>milk</dt>
+            <dd>bad</dd>
+            <dd>good</dd>
+            <dd>good</dd>
+            <dd>good</dd>
+        </dl>
+        <!--表单-->
+        <form>
+            <input type="text" name="input"/>
+            <input type="submit" name="submit"/>
+            <label for="checkbox1;">check</label>
+            <br/>
+            <label><input type="checkbox" value="1" name="checkbox1" id = "c1"/>checkbox1</label>
+            <label><input type="checkbox" value="2" name="checkbox2" id = "c2"/>checkbox2</label>
+            <label></label><input type="checkbox" value="3" name="checkbox3" id = "c3"/>checkbox3</label>
+            </label><input type="checkbox" value="4" name="checkbox4" id = "c4"/>checkbox4</label>
+   
+        </form>
+        <form action="TextHTML.html" method="get">
+            <input type="radio" value="male" name="sex"/>male
+            <input type="radio" value="female" name="sex"/>female
+            <input type="submit" name="submit"/>
+        </form>
+        <form>
+            First name:<br/>
+            <input type="text" name="firstname"/><br/>
+            Last name<br/>
+            <input type="text" name="lastname">
+            <input type="submit" name="submit"/><br/> 
+        </form>
+        <!--表格-->
+        <table border="1">
+            <!--定义行-->
+            <tr>
+                <!--定义列-->
+                <td colspan="2">td1</td>
+                <td>rol1 cell1</td>
+                <td>rol1 cell2</td>
+            </tr>
+            <tr>
+                <td rowspan="2" colspan="2">rol2 cell1</td>
+                <td>rol2 cell2</td>
+                <td>rol2 cell3</td>
+            </tr>
+            <tr>
+                <td>rol3 cell1</td>
+                <td>rol3 cell2</td>
+            </tr>
+        </table>
+    </body>
+</html>

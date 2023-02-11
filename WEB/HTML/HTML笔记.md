@@ -67,7 +67,20 @@ href(hypertext reference)
 
 ### **HTML图片**
 &emsp;&emsp;通过`<img>`标签进行定义。
-<img sarc="E:\Learning Materials\Lib for Graduate_Student\web前端\HTML入门\src\car.png" width="104" height="142"/>
+
+`<img sarc="E:\Learning Materials\Lib for Graduate_Student\web前端\HTML入门\src\car.png" width="104" height="142"/>`
+
+1. src属性,指图像的url属性
+   
+|路径|描述|
+|----------------|----------------------|
+|`<img src="img.png">`|图片位于当前网页相同的文件夹|
+|`<img src="images/img.png">`|图片位于当前文件夹的images文件夹中|
+|`<img src="/images/img.png">`|位于当前站点根目录的images文件夹中|
+|`<img src="../img.png">`|位于当前文件夹的上一级文件夹中|
+|`<img src="https://www.ctrip.com/images/img.png">`|位于绝对文件路径|
+1. alt属性是替换文本属性，用来为图像定义一串预备的可替换的文本。当浏览器无法载入图片时，浏览器将显示替代文本，而不是图片。
+
 
 ### **`<br />`空标签**
 &emsp;&emsp;可以用来换行
@@ -96,7 +109,8 @@ href(hypertext reference)
 &emsp;&emsp;`<pre></pre>`标签严格按照输入格式展示，可以展示换行，但不论写多少空格只能显示一个空格。
 
 ## **HTML CSS**
-&emsp;&emsp;CSS是一种描述HTML文档样式的语言。CSS描述应该如何显示HTML元素。
+&emsp;&emsp;CSS是一种描述HTML文档样式的语言。CSS描述应该如何显示HTML元素。**CSS样式写在head内，这样浏览器只需要渲染一次，要不然放在body底，就会先渲染浏览器默认样式，然后渲染自定义样式，效率低。**
+
 1. 外部样式表
    
 &emsp;&emsp;当样式需要被应用到很多页面的时候，外部样式表将是理想的选择。
@@ -106,9 +120,9 @@ href(hypertext reference)
     <link rel="stylesheet" type="text/css" href="mystyle.css">
 </head>
 ```
-1. 内部样式
+2. 内部样式
 
-&emsp;&emsp;当单个文件需要特别样式时，就可以使用内部样式表。会改变整个页面的样式。
+&emsp;&emsp;当单个文件需要特别样式时，就可以使用内部样式表。
 ```
 <head>
     <style type="text/css">
@@ -117,9 +131,59 @@ href(hypertext reference)
     </style>
 </head>
 ```
-3. 内联样式
+1. 内联样式
 
 &emsp;&emsp;当特殊的而央视需要应用到个别元素时，就可以使用内联样式。样式属性可以包含任何CSS属性。
 
-【注】标签属性“离得越近权力越高”，内联>内部>外联
+`<p1 style="background-color: blue;color:white">This is heading1</p1>`
 
+【注】标签属性“离得越近权力越高”，内联>内部>外联(行内样式>外部样式和内部样式表>浏览器默认样式)
+
+### **HTML表格**
+表格由`<table>`标签定义，每个表格均有若干行(由`<tr>`标签定义)，每行被分为若干个单元格(`<td>`标签定义)。字母td指表格数据（table data）。数据单元格可以包含文本、图像、列表、段落、表单、水平线、表格等。
+```
+ <table border="1">
+            <tr>
+                <td>rol1 cell1</td>
+                <td>rol1 cell2</td>
+            </tr>
+            <tr>
+                <td>rol2 cell1</td>
+                <td>rol2 cell2</td>
+            </tr>
+        </table>
+```
+### **HTML列表**
+1. 无序列表
+&emsp;&emsp;无序列表使用`<ul>`标签，是一个项目的列表，使用**粗体圆点**进行标记。列表项使用`<li>`标签
+```
+<ul>
+    <li>coffee</li>
+    <li>tea</li>
+</ul>
+```
+2. 有序列表
+&emsp;&emsp;有序列表使用`<ol>`标签表示，每个列表项始于`<li>`标签。使用1234...进行标记。
+```
+<ol>
+    <li>coffee</li>
+    <li>tea</li>
+</ol>
+```
+3. 自定义列表
+&emsp;&emsp;自定义列表不仅仅是一列项目，而是项目和注释的组合，使用`<dl>`标签，每个自定义列表项使用`<dt>`开始。每个自定义类表项的定义以`<dd>`开始。
+
+### **HTML表单**
+`<form>`标签定义表单，用于搜集不同类型的用户输入。表单元素指的是不同类型的input元素，使用`<input>`标签，可以根据不同的type属性实现复选框、单选按钮、提交按钮等等。
+|type|描述|
+|-----|-----------|
+|text|定义常规文本输入|
+|radio|定义单选按钮输入|
+|submit|定义提交按钮|
+
+1. form的action属性
+&emsp;&emsp;action属性定义提交表单时执行的动作。向服务器提交表单的通常做法是使用提交按钮。**action属性默会被设置到当前页面。**
+2. 其他属性
+&emsp;&emsp;[https://www.w3school.com.cn/tags/index.asp](属性查询)
+
+【注】将input嵌套在label标签里面，就可以点击文字实现勾选。并且可以使用label的for属性跳转至指定id的input元素。
