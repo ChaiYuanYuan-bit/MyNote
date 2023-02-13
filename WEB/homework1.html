@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TODOLIST</title>
+        <style>
+          #bigbox{
+                align-items: center;
+                padding: 1px 10px 10px 10px;
+                border: 3px solid rgb(229, 229, 61);
+                border-radius: 50px;
+                position: relative;
+                margin: 100px 500px 100px 500px;
+                width: 1000px;
+                min-height: 1500px;
+                
+            }
+        .lines
+        {
+            width: 900px;
+            align-items: center;
+            float: left;
+            /* border:1px solid black; */
+        }
+        #hor-line{
+                height: 1px;
+                border-bottom: solid 1px rgba(0,0,0,10%);
+                /* align-items: center;  */
+                margin-top: 5px;
+                float: left;
+                width: 1000px;
+             }
+        #add_bt{
+            float:left;
+            margin-right: 20px;
+        }
+        
+        input[type="text"]{
+            outline: none;
+            font-size: medium;
+            border: 0;
+            float: left;
+            height: 40px;
+            width:90%;
+        }
+        .radio
+        {
+           /* border:1px solid blue;  */
+           margin-right: 20px;
+           width:30px;
+           height:100px;
+           float: left;
+        }
+        input[type="radio"],input[type="checkbox"]{
+            /* border:1px solid blue;  */
+           width:30px;
+           height:60%;
+           float: left;
+        }
+        .blank{
+            /* border:1px solid blue;  */
+           width:30px;
+           height:20%;
+           float: left;
+        }
+        .contents{
+            /* border:1px solid blue;  */
+            width:85%;
+            height:100px;
+            float: left;
+        }
+        .contents1{
+            /* border:1px solid blue;  */
+            padding: 5px;
+            width:100%;
+            height:50%;
+            font-size: large;
+            font-weight: bold;
+            float: left;
+        }
+        .content2{
+            /* border:1px solid blue;  */
+            width:100%;
+            height:50%;
+            float: left;
+        }
+        </style>
+        <script>
+             var cnt=0; 
+             var ols=[];     
+            function clearText()
+            {
+                document.getElementById('get_text').value='';
+            }
+            function FinishTask(obj)
+            {
+
+            }
+            
+            function addTask()
+            {
+                var content = document.getElementById('get_text').value;
+                if(content!="")
+                {
+                    var ul = document.getElementById("tasks");
+                    var ol= document.createElement("ol");
+                    var text = `<label >
+                            <div class="radio">
+                                <div class="blank"></div>
+                                <input type="radio"   name="task_radio" value="${cnt}">
+                                <div class="blank"></div>
+                            </div>
+                            <div class ="contents">
+                                <div class=contents1 id=${'contents1'+cnt}>
+                                    ${content}
+                                </div>
+                                <div class="contents2" id=${'contents2'+cnt}>
+                                    任务
+                                </div>
+                            </div>
+                            <div>
+                                <div class="radio">
+                                    <div class="blank"></div>
+                                    <input type="checkbox" name="task_check" value=${cnt} >
+                                    <div class="blank"></div>
+                                </div>
+                            </div>
+                        </label>`;
+                    ol.innerHTML=text;
+                    ul.appendChild(ol);
+                    var tasks = document.getElementsByName("task_radio");
+                    tasks[cnt].onchange = function()
+                    {
+                        var content1ID = document.getElementById("contents1"+this.value);
+                        var content2ID = document.getElementById("contents2"+this.value);
+                        content1ID.style.textDecoration="line-through";
+                        content1ID.style.color="rgba(0,0,0,30%)";
+                        content2ID.style.color="rgba(0,0,0,30%)";
+                        ul.removeChild(ol);
+                        ul.appendChild(ol);
+                    };
+                    ++cnt;
+                }
+            }
+        </script>
+    </head>
+    <body>
+
+        <div id="bigbox">
+            <div class="lines">
+                <h1 id = "first_dy" style="float: left;">
+                    我的第一天
+                </h1>
+                <p  id = "today" style="float: right;right:0; width:fit-content">
+                    今天
+                </p>
+            </div>
+            <div class="lines">
+                <p  id = "date">
+                </p>
+            </div>
+
+            <div class="lines" >
+                <img id="add_bt" src="src/plus-icon.png" width="40px" height="40px" onclick="addTask()" />
+                <input type = "text" id="get_text" name="input_text" value="添加任务" onclick="clearText()" 
+                onkeydown="if(event.keyCode==13){addTask();}">
+            </div>
+
+            <div class="lines">
+                <div id="hor-line"></div>
+            </div>
+            <div class="lines">
+                <ul id="tasks">
+                </ul>
+                
+            </div>
+        </div>
+
+        <script> 
+            var date = new Date();
+            function getweek(w)
+            {
+                switch(w)
+                {
+                    case 0: return "日";break;
+                    case 1: return "一";break;
+                    case 2: return "二";break;
+                    case 3: return "三";break;
+                    case 4: return "四";break;
+                    case 5: return "五";break;
+                    case 6: return "六";break;
+                }
+            }
+
+            document.getElementById("date").innerHTML=date.getFullYear()+
+            "年"+(date.getMonth()+1)+"月"+date.getDate()+"日"+", 周"+getweek(date.getDay());
+            document.getElementById("date")
+        </script>
+    </body>
+</html>
