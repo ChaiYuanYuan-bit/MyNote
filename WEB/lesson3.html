@@ -1,23 +1,43 @@
 <!DOCTYPE html>
 <html>
-<body>
-    <div id="div1"style="border: 1px solid black;">
-        div1
-        <p id="p1"style="border: 1px solid blue;">
-            p1
-        </p>
+  <body>
+    <div id="div1" style="border: 1px solid black">
+      div1
+      <p id="p1" style="border: 1px solid blue">p1</p>
     </div>
-    <div id="div2"style="border: 1px solid black;">
-        div2
-        <p id="p2" style="border: 1px solid blue;">
-            p2
-        </p>
+    <div id="div2" style="border: 1px solid black">
+      div2
+      <p id="p2" style="border: 1px solid blue">p2</p>
     </div>
     <script>
-        document.getElementById("div1").addEventListener("click",()=>{alert("div1")},true);
-        document.getElementById("p1").addEventListener("click",()=>{alert("p1")},true);
-        document.getElementById("div2").addEventListener("click",()=>{alert("div2")},false);
-        document.getElementById("p2").addEventListener("click",()=>{alert("p2")},false);
+      document.getElementById("div1").addEventListener(
+        "click",
+        () => {
+          alert("div1");
+        },
+        true
+      );
+      document.getElementById("p1").addEventListener(
+        "click",
+        () => {
+          alert("p1");
+        },
+        true
+      );
+      document.getElementById("div2").addEventListener(
+        "click",
+        () => {
+          alert("div2");
+        },
+        false
+      );
+      document.getElementById("p2").addEventListener(
+        "click",
+        () => {
+          alert("p2");
+        },
+        false
+      );
     </script>
-</body>
+  </body>
 </html>
